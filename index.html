@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Simulador Rider SCZ - PedidosYa</title>
+  <title>Delivery SCZ · 1er al 4to Anillo - PedidosYa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:ital,wght@0,800;1,800;1,900&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
       right: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       pointer-events: none;
       z-index: 15;
     }
@@ -81,8 +81,8 @@
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid #ffd1df;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 4px 9px;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #4a1525;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
@@ -91,10 +91,37 @@
       gap: 4px;
     }
 
+    .pill.clickable {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .pill.clickable:active { transform: scale(0.94); }
+
     .pill.money {
       background: #fff9e6;
       border-color: #ffd166;
       color: #7a5200;
+    }
+
+    .pill.rank-pill {
+      background: #eef9ff;
+      border-color: #90e0ef;
+      color: #023e8a;
+    }
+
+    .pill.mission-pill {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .pill.zone-pill {
+      background: rgba(27, 29, 42, 0.88);
+      border-color: #06d6a0;
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 3px 10px;
     }
 
     .pill.timer-crit {
@@ -111,18 +138,18 @@
 
     .hud-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       pointer-events: auto;
     }
 
     .icon-btn {
-      width: 35px;
-      height: 35px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #ffffff;
       border: 2px solid #ffd1df;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -134,33 +161,34 @@
       color: #ffffff;
       border: 2px solid #ffffff;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
       cursor: pointer;
     }
 
-    /* Barra de Nafta + Mochila */
+    /* Barra de Nafta + Mochila + Misiones */
     .status-strip {
       display: flex;
       align-items: center;
-      gap: 6px;
-      max-width: 255px;
+      gap: 5px;
+      flex-wrap: wrap;
+      max-width: calc(100% - 108px);
     }
 
     .fuel-box {
-      flex: 1;
+      min-width: 108px;
       background: rgba(255, 255, 255, 0.95);
       border: 2px solid #ffd1df;
       border-radius: 999px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
@@ -199,7 +227,6 @@
       pointer-events: none;
     }
 
-    /* Tarjeta de Nuevo Pedido Entrante */
     .incoming-offer {
       pointer-events: auto;
       background: #ffffff;
@@ -243,14 +270,14 @@
     .cat-super { background: #049a73; }
 
     .offer-route {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #3d1020;
       line-height: 1.3;
     }
 
     .offer-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #7a2843;
       font-weight: 600;
     }
@@ -288,20 +315,24 @@
       cursor: pointer;
     }
 
-    /* Tarjeta de Pedido en Curso */
     .active-trip-card {
-      background: rgba(255, 255, 255, 0.97);
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.98);
       border: 2.5px solid #ffd1df;
       border-radius: 16px;
       padding: 8px 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .active-trip-card.step-pickup { border-color: var(--orange); }
     .active-trip-card.step-dropoff { border-color: var(--green); }
+    .active-trip-card.step-verify {
+      border-color: var(--py-pink);
+      background: #fff7fa;
+    }
 
     .trip-row {
       display: flex;
@@ -321,6 +352,7 @@
 
     .step-badge.pickup { background: var(--orange); }
     .step-badge.dropoff { background: var(--green-dark); }
+    .step-badge.verify { background: var(--py-pink); }
 
     .trip-main-text {
       font-size: 0.85rem;
@@ -333,6 +365,28 @@
       color: #7a2843;
       font-weight: 600;
     }
+
+    .verify-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .verify-btn {
+      background: linear-gradient(180deg, #06d6a0 0%, #049a73 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #037557;
+      cursor: pointer;
+    }
+
+    .verify-btn:active { transform: translateY(2px); }
 
     .handoff-bar {
       width: 100%;
@@ -353,7 +407,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 12, 18, 0.75);
+      background: rgba(20, 12, 18, 0.76);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
@@ -370,7 +424,7 @@
       border-radius: 26px;
       padding: 20px 18px;
       width: 100%;
-      max-width: 375px;
+      max-width: 380px;
       max-height: 90dvh;
       overflow-y: auto;
       text-align: center;
@@ -378,8 +432,8 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .modal-emoji { font-size: 2.5rem; margin-bottom: 4px; }
-    .modal-title { font-size: 1.38rem; font-weight: 700; color: var(--py-pink); margin-bottom: 6px; }
+    .modal-emoji { font-size: 2.4rem; margin-bottom: 4px; }
+    .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--py-pink); margin-bottom: 6px; }
     .modal-text { font-size: 0.86rem; color: #6d1d36; margin-bottom: 14px; line-height: 1.48; }
 
     .wallet-banner {
@@ -412,8 +466,13 @@
       gap: 8px;
     }
 
+    .upgrade-card.is-player {
+      background: #e6fcf5;
+      border-color: var(--green);
+    }
+
     .upg-name { font-size: 0.88rem; font-weight: 700; color: #4a1525; }
-    .upg-desc { font-size: 0.72rem; color: #8c2645; }
+    .upg-desc { font-size: 0.73rem; color: #8c2645; }
 
     .upg-btn {
       background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
@@ -433,6 +492,21 @@
       background: #ced4da;
       box-shadow: 0 3px 0 #adb5bd;
       cursor: not-allowed;
+    }
+
+    .mission-progress-bg {
+      width: 100%;
+      height: 7px;
+      background: #ffe0ea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .mission-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--py-pink) 0%, var(--green) 100%);
+      border-radius: 999px;
     }
 
     .btn-primary {
@@ -464,9 +538,9 @@
       <div class="hud-row">
         <div class="hud-pills">
           <span class="pill money">💵 Bs <span id="moneyVal">0</span></span>
-          <span class="pill" id="timerPill">⏱ <span id="timeVal">120</span>s</span>
+          <span class="pill" id="timerPill">⏱ <span id="timeVal">130</span>s</span>
           <span class="pill">📦 <span id="deliveredVal">0</span></span>
-          <span class="pill">⭐ <span id="ratingVal">4.8</span></span>
+          <button class="pill clickable rank-pill" id="openRankBtn" type="button">🏆 #<span id="rankPosVal">4</span></button>
         </div>
         <div class="hud-actions">
           <button class="garage-btn" id="openGarageBtn" type="button">🔧 Taller</button>
@@ -483,25 +557,30 @@
           <span id="fuelPctText">100%</span>
         </div>
         <div class="pill" id="bagPill">🎒 0/1</div>
+        <button class="pill clickable mission-pill" id="openMissionsBtn" type="button">🎯 <span id="missionShortText">0/3</span></button>
+      </div>
+
+      <div>
+        <span class="pill zone-pill" id="zoneIndicator">📍 2do Anillo · Av. Cristo Redentor</span>
       </div>
     </div>
 
-    <!-- App del Rider (Ofertas y Pasos en Vivo) -->
+    <!-- App del Rider (Ofertas, Viajes y PIN/Cambio en Vivo) -->
     <div class="rider-app-dock" id="riderAppDock"></div>
   </div>
 
   <!-- Modal de Inicio -->
   <div class="modal-overlay active" id="startModal">
     <div class="modal-card">
-      <div class="modal-emoji">🛵🇧🇴🛍️</div>
-      <h2 class="modal-title">SIMULADOR RIDER · SANTA CRUZ</h2>
+      <div class="modal-emoji">🗺️🛵🇧🇴</div>
+      <h2 class="modal-title">SANTA CRUZ · 1ER AL 4TO ANILLO</h2>
       <p class="modal-text">
-        Reparte en <strong>Santa Cruz de la Sierra</strong> recogiendo pedidos en <strong>40 restaurantes</strong>, <strong>6 farmacias</strong> (Farmacorp, Chávez, Hipermaxi...) y <strong>6 supermercados</strong> (PedidosYa Market, Hipermaxi, Fidalga, IC Norte, Tía y Slan):<br>
-        1. <strong>Acepta el pedido</strong> en tu app.<br>
-        2. Ve al local (flecha naranja) para retirar la bolsa.<br>
-        3. Entrega al cliente (flecha verde) y mejora tu moto.
+        Recorre el mapa completo desde la <strong>Plaza 24 de Septiembre</strong> hasta todo el <strong>4to Anillo</strong> por sus <strong>12 avenidas radiales</strong>:<br>
+        • Retira pedidos en <strong>40 restaurantes, 6 farmacias y 6 supermercados</strong>.<br>
+        • Esquiva <strong>micros</strong> y <strong>trufis</strong> alrededor de los 4 anillos.<br>
+        • Confirma el <strong>PIN</strong> o da el <strong>cambio</strong> al cliente y sube en el <strong>Top Riders</strong>.
       </p>
-      <button class="btn-primary" id="startShiftBtn">¡CONECTARME EN SANTA CRUZ!</button>
+      <button class="btn-primary" id="startShiftBtn">¡ARRANCAR EN SANTA CRUZ!</button>
     </div>
   </div>
 
@@ -513,6 +592,28 @@
       <div class="wallet-banner">Saldo acumulado: 💵 Bs <span id="garageMoneyVal">0</span></div>
       <div class="upgrade-list" id="upgradeList"></div>
       <button class="btn-primary" id="closeGarageBtn">VOLVER A REPARTIR</button>
+    </div>
+  </div>
+
+  <!-- Modal Ranking de Riders Santa Cruz -->
+  <div class="modal-overlay" id="rankModal">
+    <div class="modal-card">
+      <div class="modal-emoji">🏆🛵🇧🇴</div>
+      <h2 class="modal-title">TOP RIDERS · SANTA CRUZ</h2>
+      <p class="modal-text" style="margin-bottom:10px;">Supera a los demás repartidores de los 4 anillos en entregas y calificación.</p>
+      <div class="upgrade-list" id="rankList"></div>
+      <button class="btn-primary" id="closeRankBtn">SEGUIR REPARTIENDO</button>
+    </div>
+  </div>
+
+  <!-- Modal Misiones y Rachas -->
+  <div class="modal-overlay" id="missionsModal">
+    <div class="modal-card">
+      <div class="modal-emoji">🎯🔥💵</div>
+      <h2 class="modal-title">MISIONES DEL TURNO</h2>
+      <p class="modal-text" style="margin-bottom:10px;">Completa retos para cobrar recompensas automáticas en tu billetera.</p>
+      <div class="upgrade-list" id="missionsList"></div>
+      <button class="btn-primary" id="closeMissionsBtn">ENTENDIDO</button>
     </div>
   </div>
 
@@ -554,17 +655,19 @@
     const timeValEl = document.getElementById('timeVal');
     const timerPillEl = document.getElementById('timerPill');
     const deliveredValEl = document.getElementById('deliveredVal');
-    const ratingValEl = document.getElementById('ratingVal');
+    const rankPosValEl = document.getElementById('rankPosVal');
     const fuelFillEl = document.getElementById('fuelFill');
     const fuelPctTextEl = document.getElementById('fuelPctText');
     const bagPillEl = document.getElementById('bagPill');
+    const missionShortTextEl = document.getElementById('missionShortText');
+    const zoneIndicatorEl = document.getElementById('zoneIndicator');
     const riderAppDockEl = document.getElementById('riderAppDock');
 
     // Progreso guardado en localStorage
-    const SAVE_KEY = 'py_simulador_scz_52_v1';
+    const SAVE_KEY = 'py_scz_4anillos_v1';
     let saveData = {
-      money: 50,
-      rating: 4.8,
+      money: 55,
+      rating: 4.85,
       totalDeliveries: 0,
       upgrades: {
         engine: 1,
@@ -579,8 +682,8 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         saveData = {
-          money: Number(parsed.money ?? 50),
-          rating: Number(parsed.rating ?? 4.8),
+          money: Number(parsed.money ?? 55),
+          rating: Number(parsed.rating ?? 4.85),
           totalDeliveries: Number(parsed.totalDeliveries ?? 0),
           upgrades: { ...saveData.upgrades, ...(parsed.upgrades || {}) }
         };
@@ -594,58 +697,123 @@
     }
 
     // =========================================================================
-    // MAPA DE SANTA CRUZ DE LA SIERRA 3600 x 3600 (6 Avenidas H x 6 V = 25 Manzanas)
+    // GEOMETRÍA REAL DE SANTA CRUZ: PLAZA 24 + 1ER AL 4TO ANILLO + 12 RADIALES
     // =========================================================================
-    const WORLD_SIZE = 3600;
-    const ROADS = [300, 900, 1500, 2100, 2700, 3300];
-    const ROAD_HALF = 68;
+    const WORLD_SIZE = 4400;
+    const CX = 2200;
+    const CY = 2200;
 
-    const BLOCK_RANGES = [
-      { min: 390, max: 810 },
-      { min: 990, max: 1410 },
-      { min: 1590, max: 2010 },
-      { min: 2190, max: 2610 },
-      { min: 2790, max: 3210 }
+    // Radios de los 4 Anillos Concéntricos
+    const RINGS = [
+      { id: 1, name: '1er Anillo', r: 420,  halfW: 44 },
+      { id: 2, name: '2do Anillo', r: 880,  halfW: 52 },
+      { id: 3, name: '3er Anillo', r: 1380, halfW: 52 },
+      { id: 4, name: '4to Anillo', r: 1900, halfW: 58 }
+    ];
+    const OUTER_LIMIT_R = 1975;
+
+    // 12 Avenidas Radiales reales de Santa Cruz (ángulos en radianes: -PI/2 es Norte, 0 es Este)
+    const RADIALS = [
+      { name: 'Av. Cristo Redentor', angle: -Math.PI / 2,        halfW: 44 }, // 12:00 Norte
+      { name: 'Av. Beni',            angle: -Math.PI / 2 + 0.42, halfW: 38 }, // 1:00
+      { name: 'Av. Alemana',         angle: -Math.PI / 2 + 0.84, halfW: 38 }, // 2:00
+      { name: 'Av. Paraguá',         angle: -0.32,               halfW: 38 }, // 2:30
+      { name: 'Av. Virgen de Cotoca',angle: 0.08,                halfW: 42 }, // 3:00 Este
+      { name: 'Av. Brasil',          angle: 0.52,                halfW: 38 }, // 4:00
+      { name: 'Av. Tres Pasos',      angle: 0.96,                halfW: 38 }, // 5:00
+      { name: 'Av. Santos Dumont',   angle: Math.PI / 2,         halfW: 42 }, // 6:00 Sur
+      { name: 'Doble Vía La Guardia',angle: Math.PI / 2 + 0.55,  halfW: 44 }, // 7:00 Suroeste
+      { name: 'Av. Piraí',           angle: Math.PI - 0.42,      halfW: 38 }, // 8:30
+      { name: 'Av. Roca y Coronado', angle: Math.PI + 0.08,      halfW: 40 }, // 9:30 Oeste
+      { name: 'Av. San Martín',      angle: -Math.PI / 2 - 0.46, halfW: 42 }  // 11:00 Equipetrol
     ];
 
-    const BLOCK_COLORS = [
-      '#f4a261', '#a8dadc', '#f8edeb', '#cdb4db', '#ffd166',
-      '#bde0fe', '#ffc8dd', '#e9c46a', '#a2d2ff', '#ffafcc',
-      '#f4a261', '#bde0fe', '#cdb4db', '#f8edeb', '#ffd166',
-      '#a8dadc', '#ffc8dd', '#e9c46a', '#a2d2ff', '#ffafcc',
-      '#90be6d', '#bde0fe', '#90be6d', '#cdb4db', '#90be6d'
-    ];
+    // 4 Calles principales del Casco Viejo que conectan Plaza 24 de Septiembre con el 1er Anillo
+    const CASCO_STREETS = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
 
-    const CITY_BLOCKS = [];
-    for (let r = 0; r < 5; r++) {
-      for (let c = 0; c < 5; c++) {
-        const idx = r * 5 + c;
-        CITY_BLOCKS.push({
-          idx,
-          row: r,
-          col: c,
-          x: BLOCK_RANGES[c].min,
-          y: BLOCK_RANGES[r].min,
-          w: BLOCK_RANGES[c].max - BLOCK_RANGES[c].min,
-          h: BLOCK_RANGES[r].max - BLOCK_RANGES[r].min,
-          color: BLOCK_COLORS[idx],
-          isPark: idx === 20 || idx === 22 || idx === 24
+    function polarToXY(r, angle) {
+      return {
+        x: CX + Math.cos(angle) * r,
+        y: CY + Math.sin(angle) * r
+      };
+    }
+
+    // Obtener nombre actual de Anillo y Radial según la posición de la moto
+    function getCurrentZoneLabel(x, y) {
+      const dx = x - CX;
+      const dy = y - CY;
+      const dist = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+
+      // Buscar radial más cercana
+      let closestRad = RADIALS[0];
+      let minAngDiff = 99;
+      for (const rad of RADIALS) {
+        let diff = Math.abs(ang - rad.angle);
+        if (diff > Math.PI) diff = 2 * Math.PI - diff;
+        if (diff < minAngDiff) {
+          minAngDiff = diff;
+          closestRad = rad;
+        }
+      }
+
+      if (dist < 240) return '📍 Casco Viejo · Plaza 24 de Septiembre';
+      if (dist < 650) return `📍 1er Anillo · ${closestRad.name}`;
+      if (dist < 1130) return `📍 2do Anillo · ${closestRad.name}`;
+      if (dist < 1640) return `📍 3er Anillo · ${closestRad.name}`;
+      return `📍 4to Anillo · ${closestRad.name}`;
+    }
+
+    // =========================================================================
+    // MANZANAS / EDIFICIOS DENTRO DE LOS SECTORES ENTRE ANILLOS Y RADIALES
+    // =========================================================================
+    const SECTOR_BLOCKS = [];
+    const sectorPalette = ['#f4a261', '#a8dadc', '#f8edeb', '#cdb4db', '#ffd166', '#bde0fe', '#ffc8dd', '#e9c46a', '#a2d2ff'];
+
+    for (let rIdx = 0; rIdx < RINGS.length; rIdx++) {
+      const innerR = rIdx === 0 ? 155 : RINGS[rIdx - 1].r + RINGS[rIdx - 1].halfW + 18;
+      const outerR = RINGS[rIdx].r - RINGS[rIdx].halfW - 18;
+      const midR = (innerR + outerR) / 2;
+      const radialThick = outerR - innerR;
+
+      for (let sIdx = 0; sIdx < RADIALS.length; sIdx++) {
+        const a1 = RADIALS[sIdx].angle;
+        const a2 = RADIALS[(sIdx + 1) % RADIALS.length].angle;
+        let span = a2 - a1;
+        if (span <= 0) span += Math.PI * 2;
+        const midA = a1 + span / 2;
+
+        // Calcular radio seguro para el bloque en el centro del sector
+        const arcW = midR * span - 95;
+        const blockR = Math.max(42, Math.min(radialThick * 0.42, arcW * 0.36));
+        const pos = polarToXY(midR, midA);
+
+        SECTOR_BLOCKS.push({
+          x: pos.x,
+          y: pos.y,
+          r: blockR,
+          ringId: RINGS[rIdx].id,
+          color: sectorPalette[(rIdx * 5 + sIdx) % sectorPalette.length],
+          isPark: (rIdx === 2 && sIdx % 4 === 1)
         });
       }
     }
 
-    function getBlockSlot(blockIdx, side, offset = 0) {
-      const b = CITY_BLOCKS[blockIdx];
-      const cx = b.x + b.w / 2 + offset;
-      const cy = b.y + b.h / 2 + offset;
-      if (side === 'top')    return { x: cx, y: b.y - 36, storeX: cx, storeY: b.y - 6, side };
-      if (side === 'bottom') return { x: cx, y: b.y + b.h + 36, storeX: cx, storeY: b.y + b.h + 6, side };
-      if (side === 'left')   return { x: b.x - 36, y: cy, storeX: b.x - 6, storeY: cy, side };
-      return                        { x: b.x + b.w + 36, y: cy, storeX: b.x + b.w + 6, storeY: cy, side };
-    }
+    // =========================================================================
+    // MONUMENTOS Y CENTROS COMERCIALES REALES DE SANTA CRUZ
+    // =========================================================================
+    const LANDMARKS = [
+      { name: 'PLAZA 24 DE SEPTIEMBRE', type: 'plaza24',   ...polarToXY(0, 0), r: 105 },
+      { name: 'CRISTO REDENTOR',        type: 'cristo',    ...polarToXY(880, -Math.PI / 2), r: 36 },
+      { name: 'EL CHIRIGUANO',          type: 'chiriguano',...polarToXY(880, Math.PI / 2), r: 36 },
+      { name: 'LA MADRE INDIA',         type: 'madre',     ...polarToXY(880, Math.PI / 2 + 0.55), r: 36 },
+      { name: 'VENTURA MALL (4TO)',     type: 'mall',      ...polarToXY(1730, -Math.PI / 2 - 0.38), r: 54 },
+      { name: 'MALL LAS BRISAS (3RO)',  type: 'mall',      ...polarToXY(1230, -Math.PI / 2 + 0.14), r: 48 },
+      { name: 'CINE CENTER (2DO)',      type: 'mall',      ...polarToXY(740, Math.PI / 2 - 0.25), r: 44 }
+    ];
 
     // =========================================================================
-    // 40 RESTAURANTES EN SANTA CRUZ DE LA SIERRA
+    // 40 RESTAURANTES + 6 FARMACIAS + 6 SUPERMERCADOS EN LOS 4 ANILLOS
     // =========================================================================
     const RESTAURANTS_40 = [
       { name: "Pollos Copacabana", emoji: "🍗", color: "#e63946", accent: "#ffd166", menu: "Combo Copacabana + Llajua" },
@@ -690,9 +858,6 @@
       { name: "TGI Fridays",       emoji: "🍖", color: "#c8102e", accent: "#ffffff", menu: "Costillas BBQ + Alitas" }
     ];
 
-    // =========================================================================
-    // 6 FARMACIAS EN SANTA CRUZ DE LA SIERRA
-    // =========================================================================
     const PHARMACIES_6 = [
       { name: "Farmacorp",          emoji: "💊", color: "#0077b6", accent: "#ffffff", menu: "Antigripales + Vitaminas C" },
       { name: "Farmacias Chávez",   emoji: "💊", color: "#0096c7", accent: "#ffd166", menu: "Kit Primeros Auxilios + Alcohol" },
@@ -702,102 +867,198 @@
       { name: "Farmacia Kolping",   emoji: "💊", color: "#023e8a", accent: "#90e0ef", menu: "Receta Médica + Pastillas" }
     ];
 
-    // =========================================================================
-    // 6 SUPERMERCADOS EN SANTA CRUZ (INCLUYE PEDIDOSYA MARKET)
-    // =========================================================================
     const SUPERMARKETS_6 = [
-      { name: "PedidosYa Market",   emoji: "🛍️", color: "#fa0050", accent: "#ffffff", menu: "Compra Súper Express (6 items)" },
-      { name: "Hipermaxi",          emoji: "🛒", color: "#e63946", accent: "#ffd166", menu: "Canasta Familiar Hipermaxi" },
+      { name: "PedidosYa Market",    emoji: "🛍️", color: "#fa0050", accent: "#ffffff", menu: "Compra Súper Express (6 items)" },
+      { name: "Hipermaxi",           emoji: "🛒", color: "#e63946", accent: "#ffd166", menu: "Canasta Familiar Hipermaxi" },
       { name: "Supermercado Fidalga",emoji: "🛒", color: "#007f3f", accent: "#ffffff", menu: "Frutas, Queso y Panadería Fidalga" },
-      { name: "IC Norte",           emoji: "🛒", color: "#00509d", accent: "#ffd500", menu: "Bebidas, Carnes y Snacks IC Norte" },
-      { name: "Supermercados Tía",  emoji: "🛒", color: "#d00000", accent: "#ffba08", menu: "Despensa y Lácteos Tía" },
-      { name: "Supermercado Slan",  emoji: "🛒", color: "#2a9d8f", accent: "#ffffff", menu: "Compra Rápida del Barrio Slan" }
+      { name: "IC Norte",            emoji: "🛒", color: "#00509d", accent: "#ffd500", menu: "Bebidas, Carnes y Snacks IC Norte" },
+      { name: "Supermercados Tía",   emoji: "🛒", color: "#d00000", accent: "#ffba08", menu: "Despensa y Lácteos Tía" },
+      { name: "Supermercado Slan",   emoji: "🛒", color: "#2a9d8f", accent: "#ffffff", menu: "Compra Rápida del Barrio Slan" }
     ];
 
-    // Construir lista unificada de los 52 locales con ubicaciones únicas sin superposición
     const VENUES = [];
-    let venueIdCounter = 0;
+    let venueCounter = 0;
 
-    // 40 Restaurantes -> Manzanas 0..19 (arriba y abajo)
+    // Distribuir los 40 restaurantes a lo largo de los 4 anillos (10 por anillo)
     RESTAURANTS_40.forEach((r, idx) => {
-      const blockIdx = idx % 20;
-      const isTop = idx < 20;
-      const pos = getBlockSlot(blockIdx, isTop ? 'top' : 'bottom', isTop ? -95 : 95);
+      const ringObj = RINGS[idx % 4];
+      const slotInRing = Math.floor(idx / 4); // 0..9
+      const angle = (slotInRing / 10) * Math.PI * 2 + 0.16;
+      const roadPos = polarToXY(ringObj.r - 16, angle);
+      const storePos = polarToXY(ringObj.r - ringObj.halfW - 14, angle);
       VENUES.push({
-        id: venueIdCounter++,
+        id: venueCounter++,
         category: 'restaurante',
-        catLabel: 'RESTAURANTE',
+        ringLabel: ringObj.name,
         ...r,
-        ...pos
+        x: roadPos.x,
+        y: roadPos.y,
+        storeX: storePos.x,
+        storeY: storePos.y
       });
     });
 
-    // 6 Supermercados -> Manzanas 0..5 (lado izquierdo)
+    // Distribuir 6 Supermercados entre el 2do, 3er y 4to Anillo
     SUPERMARKETS_6.forEach((s, idx) => {
-      const pos = getBlockSlot(idx, 'left', -95);
+      const ringObj = RINGS[1 + (idx % 3)];
+      const angle = (idx / 6) * Math.PI * 2 - 0.28;
+      const roadPos = polarToXY(ringObj.r + 16, angle);
+      const storePos = polarToXY(ringObj.r + ringObj.halfW + 14, angle);
       VENUES.push({
-        id: venueIdCounter++,
+        id: venueCounter++,
         category: 'super',
-        catLabel: 'SÚPER / MARKET',
+        ringLabel: ringObj.name,
         ...s,
-        ...pos
+        x: roadPos.x,
+        y: roadPos.y,
+        storeX: storePos.x,
+        storeY: storePos.y
       });
     });
 
-    // 6 Farmacias -> Manzanas 0..5 (lado derecho)
+    // Distribuir 6 Farmacias entre el 1er, 2do y 3er Anillo
     PHARMACIES_6.forEach((f, idx) => {
-      const pos = getBlockSlot(idx, 'right', 95);
+      const ringObj = RINGS[idx % 3];
+      const angle = (idx / 6) * Math.PI * 2 + 0.28;
+      const roadPos = polarToXY(ringObj.r + 16, angle);
+      const storePos = polarToXY(ringObj.r + ringObj.halfW + 14, angle);
       VENUES.push({
-        id: venueIdCounter++,
+        id: venueCounter++,
         category: 'farmacia',
-        catLabel: 'FARMACIA',
+        ringLabel: ringObj.name,
         ...f,
-        ...pos
+        x: roadPos.x,
+        y: roadPos.y,
+        storeX: storePos.x,
+        storeY: storePos.y
       });
     });
 
-    // 20 CASAS / CONDOMINIOS DE USUARIOS EN BARRIOS DE SANTA CRUZ
-    const CUSTOMER_DEFS = [
-      { user: 'Camila',    barrio: 'Equipetrol Norte',    slot: [6,  'left',  95] },
-      { user: 'Mateo',     barrio: 'Av. San Martín',      slot: [7,  'left',  95] },
-      { user: 'Sofía',     barrio: 'Las Palmas',          slot: [8,  'left',  95] },
-      { user: 'Lucas',     barrio: 'Urbarí Centro',       slot: [9,  'left',  95] },
-      { user: 'Valentina', barrio: 'Barrio Hamacas',      slot: [10, 'left',  95] },
-      { user: 'Diego',     barrio: 'Condominio Sol',      slot: [11, 'left',  95] },
-      { user: 'Martina',   barrio: 'Av. Cristo Redentor', slot: [12, 'left',  95] },
-      { user: 'Joaquín',   barrio: 'Calle Libertad',      slot: [13, 'left',  95] },
-      { user: 'Lucía',     barrio: 'Barrio Sirari',       slot: [14, 'left',  95] },
-      { user: 'Nicolás',   barrio: 'Av. Busch',           slot: [15, 'left',  95] },
-      { user: 'Elena',     barrio: 'Residencial Jardín',  slot: [6,  'right', -95] },
-      { user: 'Tomás',     barrio: 'Costanera Sur',       slot: [7,  'right', -95] },
-      { user: 'Valeria',   barrio: 'Torres del Parque',   slot: [8,  'right', -95] },
-      { user: 'Sebastián', barrio: 'Plaza 24 Septiembre', slot: [9,  'right', -95] },
-      { user: 'Antonella', barrio: 'Barrio Los Pinos',    slot: [10, 'right', -95] },
-      { user: 'Gabriel',   barrio: 'Av. Beni',            slot: [11, 'right', -95] },
-      { user: 'Mariana',   barrio: 'Av. Alemana',         slot: [12, 'right', -95] },
-      { user: 'Andrés',    barrio: 'Av. Piraí',           slot: [13, 'right', -95] },
-      { user: 'Fernanda',  barrio: 'Barrio El Trompillo', slot: [14, 'right', -95] },
-      { user: 'Rodrigo',   barrio: 'Av. Roca y Coronado', slot: [15, 'right', -95] }
+    // 24 Casas de Usuarios en todos los anillos y radiales
+    const CUSTOMER_NAMES = [
+      'Camila', 'Mateo', 'Sofía', 'Lucas', 'Valentina', 'Diego',
+      'Martina', 'Joaquín', 'Lucía', 'Nicolás', 'Elena', 'Tomás',
+      'Valeria', 'Sebastián', 'Antonella', 'Gabriel', 'Mariana', 'Andrés',
+      'Fernanda', 'Rodrigo', 'Paula', 'Mauricio', 'Natalia', 'Fabiana'
     ];
 
-    const CUSTOMER_SPOTS = CUSTOMER_DEFS.map((c, idx) => {
-      const pos = getBlockSlot(c.slot[0], c.slot[1], c.slot[2]);
-      return { id: idx, user: c.user, barrio: c.barrio, ...pos };
+    const CUSTOMER_SPOTS = CUSTOMER_NAMES.map((user, idx) => {
+      const ringObj = RINGS[idx % 4];
+      const radObj = RADIALS[idx % RADIALS.length];
+      const rMid = ringObj.r - 170;
+      const angle = radObj.angle + (idx % 2 === 0 ? 0.045 : -0.045);
+      const roadPos = polarToXY(rMid, radObj.angle);
+      const housePos = polarToXY(rMid, angle);
+      return {
+        id: idx,
+        user,
+        barrio: `${ringObj.name} · ${radObj.name}`,
+        x: roadPos.x,
+        y: roadPos.y,
+        storeX: housePos.x,
+        storeY: housePos.y
+      };
     });
 
-    // 3 Surtidores y 1 Taller en Santa Cruz
+    // 4 Surtidores y 1 Taller distribuidos en los anillos
     const GAS_STATIONS = [
-      { ...getBlockSlot(20, 'top', 0), label: 'Surtidor La Colorada' },
-      { ...getBlockSlot(22, 'top', 0), label: 'Surtidor Equipetrol' },
-      { ...getBlockSlot(24, 'top', 0), label: 'Surtidor Banzer Norte' }
+      { ...polarToXY(880, -0.7), label: 'Surtidor 2do Anillo Norte' },
+      { ...polarToXY(1380, 1.3), label: 'Surtidor 3er Anillo Sur' },
+      { ...polarToXY(1900, 2.6), label: 'Surtidor 4to Anillo Oeste' },
+      { ...polarToXY(420, -2.3), label: 'Surtidor 1er Anillo' }
     ];
-    const GARAGE_SPOT = { ...getBlockSlot(21, 'bottom', 0), label: 'Taller Moto Rider' };
+    const GARAGE_SPOT = { ...polarToXY(1380, -2.1), label: 'Taller Moto SCZ' };
+
+    // =========================================================================
+    // MISIONES Y RIDERS RIVALES
+    // =========================================================================
+    let missions = [
+      { id: 'streak', title: 'Racha Impecable', desc: 'Entrega 3 pedidos seguidos sin chocar', current: 0, target: 3, reward: 50 },
+      { id: 'pharma', title: 'Turno Saludable', desc: 'Completa 2 pedidos de Farmacia', current: 0, target: 2, reward: 45 },
+      { id: 'super',  title: 'Súper Express',   desc: 'Completa 2 pedidos de Súper o Market', current: 0, target: 2, reward: 45 }
+    ];
+
+    let rivalRiders = [];
+
+    function initRivalRiders() {
+      const names = ['Carlos M.', 'Brayan R.', 'Kevin T.', 'Luis F.', 'Jorge A.'];
+      const jacketColors = ['#fa0050', '#06d6a0', '#ff9f1c', '#fa0050', '#3a86ff'];
+      rivalRiders = names.map((name, i) => {
+        const ring = RINGS[i % RINGS.length];
+        const ang = (i / names.length) * Math.PI * 2;
+        const pos = polarToXY(ring.r, ang);
+        return {
+          name,
+          color: jacketColors[i],
+          ringR: ring.r,
+          angle: ang,
+          angularDir: i % 2 === 0 ? 1 : -1,
+          speed: 185 + i * 14,
+          x: pos.x,
+          y: pos.y,
+          heading: ang + Math.PI / 2,
+          deliveries: 1 + (i % 3),
+          rating: (4.7 + (i % 3) * 0.1).toFixed(2),
+          workTimer: 12 + i * 4
+        };
+      });
+    }
+
+    function getPlayerRank() {
+      const all = [
+        { name: 'Tú (Rider)', deliveries: saveData.totalDeliveries, rating: saveData.rating.toFixed(2), isPlayer: true },
+        ...rivalRiders.map(r => ({ name: r.name, deliveries: r.deliveries, rating: r.rating, isPlayer: false }))
+      ];
+      all.sort((a, b) => b.deliveries - a.deliveries || Number(b.rating) - Number(a.rating));
+      const pos = all.findIndex(item => item.isPlayer) + 1;
+      return { list: all, pos };
+    }
+
+    function updateMissionProgress(category, didCrash = false) {
+      if (didCrash) {
+        const mStreak = missions.find(m => m.id === 'streak');
+        if (mStreak && mStreak.current > 0) {
+          mStreak.current = 0;
+          spawnFloatingText('💔 Racha sin choques reiniciada', bike.x, bike.y - 40, '#ff4d6d');
+        }
+        updateMissionHUD();
+        return;
+      }
+
+      missions.forEach(m => {
+        if (m.id === 'streak') m.current++;
+        if (m.id === 'pharma' && category === 'farmacia') m.current++;
+        if (m.id === 'super' && category === 'super') m.current++;
+
+        if (m.current >= m.target) {
+          saveData.money += m.reward;
+          moneyValEl.textContent = saveData.money;
+          persistSave();
+          playDeliveryCompleteSound();
+          spawnFloatingText(`🎯 ¡Misión cumplida! +Bs ${m.reward}`, bike.x, bike.y - 44, '#ffd166');
+          m.current = 0;
+          m.target += 1;
+          m.reward += 15;
+          m.desc = m.id === 'streak'
+            ? `Entrega ${m.target} pedidos seguidos sin chocar`
+            : (m.id === 'pharma' ? `Completa ${m.target} pedidos de Farmacia` : `Completa ${m.target} pedidos de Súper o Market`);
+        }
+      });
+      updateMissionHUD();
+    }
+
+    function updateMissionHUD() {
+      const m0 = missions[0];
+      missionShortTextEl.textContent = `🔥${m0.current}/${m0.target}`;
+      const { pos } = getPlayerRank();
+      rankPosValEl.textContent = pos;
+    }
 
     let isShiftRunning = false;
     let isPaused = false;
     let soundEnabled = true;
 
-    let shiftTimeLeft = 120;
+    let shiftTimeLeft = 130;
     let shiftDeliveries = 0;
     let shiftEarned = 0;
 
@@ -805,9 +1066,11 @@
     let activeOrders = [];
     let nextOrderNum = 1;
 
+    // Rider arranca en el 2do Anillo y Cristo Redentor
+    const startSpawn = polarToXY(880, -Math.PI / 2 + 0.08);
     const bike = {
-      x: 1500,
-      y: 900,
+      x: startSpawn.x,
+      y: startSpawn.y,
       vx: 0,
       vy: 0,
       angle: 0,
@@ -816,7 +1079,7 @@
       refuelCooldown: 0
     };
 
-    let trafficCars = [];
+    let trafficVehicles = [];
     let particles = [];
     let floatingTexts = [];
     let trafficLightTimer = 0;
@@ -870,65 +1133,131 @@
     function getStats() {
       const u = saveData.upgrades;
       return {
-        maxSpeed: 310 + (u.engine - 1) * 44,
-        fuelDrain: Math.max(0.9, 2.1 - (u.tank - 1) * 0.28),
+        maxSpeed: 325 + (u.engine - 1) * 45,
+        fuelDrain: Math.max(0.85, 2.0 - (u.tank - 1) * 0.26),
         maxCapacity: u.bag >= 2 ? 2 : 1,
         tipMult: 1 + (u.bag - 1) * 0.2,
-        handoffSpeed: 0.8 + (u.fastPass - 1) * 0.35,
-        bonusTime: 18 + (u.fastPass - 1) * 3
+        handoffSpeed: 0.85 + (u.fastPass - 1) * 0.35,
+        bonusTime: 20 + (u.fastPass - 1) * 3
       };
     }
 
     function spawnFloatingText(text, x, y, color = '#ffffff') {
-      floatingTexts.push({ text, x, y, color, life: 1.35 });
+      floatingTexts.push({ text, x, y, color, life: 1.4 });
     }
 
+    // =========================================================================
+    // TRÁFICO EN LOS 4 ANILLOS (ORBITAL) Y EN LAS RADIALES
+    // =========================================================================
     function initTraffic() {
-      trafficCars = [];
-      const colors = ['#3a86ff', '#ffbe0b', '#8338ec', '#fb5607', '#4cc9f0', '#e63946'];
-      ROADS.forEach((ry, idx) => {
+      trafficVehicles = [];
+      const carColors = ['#3a86ff', '#8338ec', '#4cc9f0', '#e63946'];
+      const microLines = [
+        { line: 'L18', color: '#d62828' },
+        { line: 'L72', color: '#2b9348' },
+        { line: 'L10', color: '#0077b6' },
+        { line: 'L54', color: '#f77f00' }
+      ];
+
+      // Micros y Trufis circulando por los 4 Anillos
+      RINGS.forEach((ring, rIdx) => {
+        const count = 3 + rIdx;
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2;
+          const dir = i % 2 === 0 ? 1 : -1;
+          const isMicro = i % 2 === 0;
+          const ml = microLines[(rIdx + i) % microLines.length];
+          const laneOff = dir === 1 ? 22 : -22;
+          const pos = polarToXY(ring.r + laneOff, ang);
+
+          trafficVehicles.push({
+            mode: 'ring',
+            kind: isMicro ? 'micro' : 'trufi',
+            lineLabel: ml.line,
+            color: isMicro ? ml.color : '#f8f9fa',
+            ringR: ring.r,
+            laneOffset: laneOff,
+            targetLaneOffset: laneOff,
+            angle: ang,
+            dir,
+            baseSpeed: isMicro ? 120 : 160,
+            curSpeed: isMicro ? 120 : 160,
+            x: pos.x,
+            y: pos.y,
+            heading: ang + (dir === 1 ? Math.PI / 2 : -Math.PI / 2),
+            passengerStopTimer: 0,
+            swerveTimer: 2.5 + i * 0.8
+          });
+        }
+      });
+
+      // Autos y Trufis circulando por las 12 Radiales
+      RADIALS.forEach((rad, idx) => {
         const dir = idx % 2 === 0 ? 1 : -1;
-        trafficCars.push({
-          x: 500 + idx * 520,
-          y: ry + (dir === 1 ? 28 : -28),
-          vx: dir * 135,
-          vy: 0,
+        const rStart = dir === 1 ? 520 : 1780;
+        const laneOff = dir === 1 ? 16 : -16;
+        const base = polarToXY(rStart, rad.angle);
+        const perp = rad.angle + Math.PI / 2;
+
+        trafficVehicles.push({
+          mode: 'radial',
+          kind: idx % 3 === 0 ? 'trufi' : 'car',
+          color: idx % 3 === 0 ? '#f8f9fa' : carColors[idx % carColors.length],
+          radAngle: rad.angle,
+          rPos: rStart,
+          laneOffset: laneOff,
+          targetLaneOffset: laneOff,
           dir,
-          axis: 'h',
-          speed: 130 + (idx % 2) * 20,
-          color: colors[idx % colors.length]
+          baseSpeed: 145,
+          curSpeed: 145,
+          x: base.x + Math.cos(perp) * laneOff,
+          y: base.y + Math.sin(perp) * laneOff,
+          heading: dir === 1 ? rad.angle : rad.angle + Math.PI,
+          swerveTimer: 2.2 + idx * 0.4
         });
       });
-      ROADS.forEach((rx, idx) => {
-        const dir = idx % 2 === 0 ? -1 : 1;
-        trafficCars.push({
-          x: rx + (dir === 1 ? -28 : 28),
-          y: 550 + idx * 480,
-          vx: 0,
-          vy: dir * 135,
-          dir,
-          axis: 'v',
-          speed: 125 + (idx % 2) * 25,
-          color: colors[(idx + 2) % colors.length]
-        });
-      });
+    }
+
+    function buildVerificationChallenge(orderPay) {
+      const roll = Math.random();
+      if (roll < 0.38) {
+        const pin = String(1000 + Math.floor(Math.random() * 8999));
+        const d1 = String(Number(pin) + (Math.random() < 0.5 ? 11 : -11));
+        const d2 = pin[0] + pin[2] + pin[1] + pin[3];
+        const opts = [pin, d1 === pin ? '5492' : d1, d2 === pin ? '8317' : d2].sort(() => Math.random() - 0.5);
+        return {
+          type: 'pin',
+          prompt: `🔐 El cliente te dicta su PIN: ${pin}`,
+          correct: pin,
+          options: opts,
+          bonus: 8
+        };
+      } else if (roll < 0.72) {
+        const change = 100 - orderPay;
+        const opts = [`Bs ${change}`, `Bs ${change + 10}`, `Bs ${Math.max(5, change - 10)}`].sort(() => Math.random() - 0.5);
+        return {
+          type: 'cash',
+          prompt: `💵 Paga Bs ${orderPay} con billete de Bs 100. ¿Cambio?`,
+          correct: `Bs ${change}`,
+          options: opts,
+          bonus: 10
+        };
+      }
+      return null;
     }
 
     function createOrderOffer() {
       const usedVenueIds = activeOrders.map(o => o.venue.id);
       const usedCustIds = activeOrders.map(o => o.customer.id);
 
-      // Balancear probabilidad entre Restaurantes, Farmacias y Supermercados
       const catRoll = Math.random();
       let desiredCat = 'restaurante';
-      if (catRoll < 0.58) desiredCat = 'restaurante';
-      else if (catRoll < 0.79) desiredCat = 'farmacia';
+      if (catRoll < 0.56) desiredCat = 'restaurante';
+      else if (catRoll < 0.78) desiredCat = 'farmacia';
       else desiredCat = 'super';
 
       let availVenues = VENUES.filter(v => v.category === desiredCat && !usedVenueIds.includes(v.id));
-      if (availVenues.length === 0) {
-        availVenues = VENUES.filter(v => !usedVenueIds.includes(v.id));
-      }
+      if (availVenues.length === 0) availVenues = VENUES.filter(v => !usedVenueIds.includes(v.id));
       const availCusts = CUSTOMER_SPOTS.filter(c => !usedCustIds.includes(c.id));
 
       const venue = availVenues[Math.floor(Math.random() * availVenues.length)];
@@ -937,7 +1266,7 @@
       const d1 = Math.hypot(venue.x - bike.x, venue.y - bike.y);
       const d2 = Math.hypot(customer.x - venue.x, customer.y - venue.y);
       const stats = getStats();
-      const pay = Math.round((25 + (d1 + d2) * 0.014) * stats.tipMult);
+      const pay = Math.round((25 + (d1 + d2) * 0.013) * stats.tipMult);
 
       incomingOffer = {
         id: nextOrderNum++,
@@ -961,7 +1290,8 @@
         customer: incomingOffer.customer,
         pay: incomingOffer.pay,
         status: 'to_venue',
-        handoffProgress: 0
+        handoffProgress: 0,
+        verification: buildVerificationChallenge(incomingOffer.pay)
       });
 
       playPickupBagSound();
@@ -973,6 +1303,30 @@
     function rejectIncomingOffer() {
       if (!incomingOffer) return;
       incomingOffer = null;
+      renderRiderAppDock();
+    }
+
+    function finalizeOrderDelivery(ord, extraBonus = 0) {
+      const stats = getStats();
+      const totalEarned = ord.pay + extraBonus;
+
+      saveData.money += totalEarned;
+      saveData.totalDeliveries++;
+      saveData.rating = Math.min(5.0, saveData.rating + 0.02);
+      shiftDeliveries++;
+      shiftEarned += totalEarned;
+      shiftTimeLeft = Math.min(155, shiftTimeLeft + stats.bonusTime);
+
+      moneyValEl.textContent = saveData.money;
+      deliveredValEl.textContent = shiftDeliveries;
+      persistSave();
+      playDeliveryCompleteSound();
+
+      const bonusLabel = extraBonus > 0 ? ` (+Bs ${extraBonus} bono)` : '';
+      spawnFloatingText(`⭐⭐⭐⭐⭐ +Bs ${totalEarned}${bonusLabel}`, ord.customer.x, ord.customer.y - 34, '#06d6a0');
+
+      updateMissionProgress(ord.venue.category, false);
+      activeOrders = activeOrders.filter(o => o.id !== ord.id);
       renderRiderAppDock();
     }
 
@@ -996,7 +1350,7 @@
             <span>💵 Bs ${incomingOffer.pay}</span>
           </div>
           <div class="offer-route">
-            ${incomingOffer.venue.emoji} Retirar en <strong>${incomingOffer.venue.name}</strong> → 🏠 <strong>${incomingOffer.customer.user}</strong>
+            ${incomingOffer.venue.emoji} <strong>${incomingOffer.venue.name}</strong> (${incomingOffer.venue.ringLabel}) → 🏠 <strong>${incomingOffer.customer.user}</strong>
           </div>
           <div class="offer-sub">📦 ${incomingOffer.venue.menu} · 📍 ${incomingOffer.customer.barrio}</div>
           <div class="offer-actions">
@@ -1015,7 +1369,38 @@
         const distMeters = Math.round(Math.hypot(targetPt.x - bike.x, targetPt.y - bike.y) * 0.45);
 
         const card = document.createElement('div');
-        card.className = 'active-trip-card ' + (isPickupPhase ? 'step-pickup' : 'step-dropoff');
+        const isVerify = ord.status === 'handing_over' && ord.verification;
+        card.className = 'active-trip-card ' + (isVerify ? 'step-verify' : (isPickupPhase ? 'step-pickup' : 'step-dropoff'));
+
+        if (isVerify) {
+          card.innerHTML = `
+            <div class="trip-row">
+              <span class="step-badge verify">🤝 CONFIRMACIÓN EN PUERTA</span>
+              <span style="font-weight:700; font-size:0.8rem; color:#fa0050;">+Bs ${ord.verification.bonus}</span>
+            </div>
+            <div class="trip-main-text">${ord.verification.prompt}</div>
+            <div class="verify-options" id="verifyOpts_${ord.id}"></div>
+          `;
+          riderAppDockEl.appendChild(card);
+
+          const optsWrap = document.getElementById(`verifyOpts_${ord.id}`);
+          ord.verification.options.forEach(optText => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'verify-btn';
+            b.textContent = optText;
+            b.addEventListener('click', () => {
+              if (optText === ord.verification.correct) {
+                finalizeOrderDelivery(ord, ord.verification.bonus);
+              } else {
+                playCrashSound();
+                spawnFloatingText('❌ ¡Dato incorrecto! Revisa bien', bike.x, bike.y - 26, '#ff4d6d');
+              }
+            });
+            optsWrap.appendChild(b);
+          });
+          return;
+        }
 
         let badgeText = '';
         let mainText = '';
@@ -1023,7 +1408,7 @@
 
         if (ord.status === 'to_venue') {
           badgeText = `1. IR AL LOCAL · ${distMeters}m`;
-          mainText = `${ord.venue.emoji} ${ord.venue.name} ${getCatBadgeHtml(ord.venue.category)}`;
+          mainText = `${ord.venue.emoji} ${ord.venue.name} · ${ord.venue.ringLabel}`;
           subText = `Retira: ${ord.venue.menu} (Para: ${ord.customer.user})`;
         } else if (ord.status === 'picking_up') {
           badgeText = '👨‍🍳 RETIRANDO PEDIDO';
@@ -1039,7 +1424,7 @@
           subText = '¡Confirmando entrega en la app!';
         }
 
-        const showProgress = ord.status === 'picking_up' || ord.status === 'handing_over';
+        const showProgress = ord.status === 'picking_up' || (ord.status === 'handing_over' && !ord.verification);
         card.innerHTML = `
           <div class="trip-row">
             <span class="step-badge ${isPickupPhase ? 'pickup' : 'dropoff'}">${badgeText}</span>
@@ -1056,14 +1441,15 @@
     function startNewShift() {
       isShiftRunning = true;
       isPaused = false;
-      shiftTimeLeft = 120;
+      shiftTimeLeft = 130;
       shiftDeliveries = 0;
       shiftEarned = 0;
       activeOrders = [];
       incomingOffer = null;
 
-      bike.x = 1500;
-      bike.y = 900;
+      const sp = polarToXY(880, -Math.PI / 2 + 0.08);
+      bike.x = sp.x;
+      bike.y = sp.y;
       bike.vx = 0;
       bike.vy = 0;
       bike.angle = 0;
@@ -1071,11 +1457,12 @@
       bike.stunTimer = 0;
 
       initTraffic();
+      initRivalRiders();
       createOrderOffer();
+      updateMissionHUD();
 
       moneyValEl.textContent = saveData.money;
       deliveredValEl.textContent = '0';
-      ratingValEl.textContent = saveData.rating.toFixed(1);
 
       document.getElementById('startModal').classList.remove('active');
       document.getElementById('shiftOverModal').classList.remove('active');
@@ -1085,14 +1472,16 @@
     function endShift() {
       isShiftRunning = false;
       persistSave();
+      const { pos } = getPlayerRank();
       document.getElementById('shiftSummaryText').innerHTML = `
-        Completaste <strong>${shiftDeliveries} entregas</strong> en Santa Cruz.<br>
-        Ganancia del turno: <strong>+Bs ${shiftEarned}</strong><br>
-        Reputación Rider: <strong>⭐ ${saveData.rating.toFixed(1)}</strong> · Saldo: <strong>💵 Bs ${saveData.money}</strong>
+        Completaste <strong>${shiftDeliveries} entregas</strong> entre el 1er y 4to Anillo.<br>
+        Ganancia del turno: <strong>+Bs ${shiftEarned}</strong> · Puesto Ranking: <strong>#${pos}</strong><br>
+        Reputación: <strong>⭐ ${saveData.rating.toFixed(2)}</strong> · Saldo: <strong>💵 Bs ${saveData.money}</strong>
       `;
       document.getElementById('shiftOverModal').classList.add('active');
     }
 
+    // Taller, Ranking y Misiones
     const UPGRADES = [
       {
         key: 'engine',
@@ -1101,7 +1490,7 @@
         max: 5,
         base: 45,
         step: 45,
-        desc: lv => `Nivel ${lv}/5 · Mayor velocidad por los anillos`
+        desc: lv => `Nivel ${lv}/5 · Mayor velocidad por los anillos y radiales`
       },
       {
         key: 'tank',
@@ -1169,15 +1558,75 @@
       });
     }
 
+    function renderRankModal() {
+      const { list } = getPlayerRank();
+      const listEl = document.getElementById('rankList');
+      listEl.innerHTML = '';
+      list.forEach((r, idx) => {
+        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+        const card = document.createElement('div');
+        card.className = 'upgrade-card' + (r.isPlayer ? ' is-player' : '');
+        card.innerHTML = `
+          <div>
+            <div class="upg-name">${medal} ${r.name}</div>
+            <div class="upg-desc">⭐ ${r.rating} calificación · Repartiendo en SCZ</div>
+          </div>
+          <span style="font-weight:700; font-size:0.88rem; color:#049a73;">📦 ${r.deliveries}</span>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderMissionsModal() {
+      const listEl = document.getElementById('missionsList');
+      listEl.innerHTML = '';
+      missions.forEach(m => {
+        const pct = Math.min(100, Math.round((m.current / m.target) * 100));
+        const card = document.createElement('div');
+        card.className = 'upgrade-card';
+        card.style.display = 'block';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="upg-name">🎯 ${m.title} (${m.current}/${m.target})</span>
+            <span style="font-weight:700; font-size:0.82rem; color:#049a73;">+Bs ${m.reward}</span>
+          </div>
+          <div class="upg-desc">${m.desc}</div>
+          <div class="mission-progress-bg"><div class="mission-progress-fill" style="width:${pct}%"></div></div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
     document.getElementById('openGarageBtn').addEventListener('click', () => {
       if (!isShiftRunning) return;
       isPaused = true;
       renderGarageModal();
       document.getElementById('garageModal').classList.add('active');
     });
-
     document.getElementById('closeGarageBtn').addEventListener('click', () => {
       document.getElementById('garageModal').classList.remove('active');
+      if (isShiftRunning) isPaused = false;
+    });
+
+    document.getElementById('openRankBtn').addEventListener('click', () => {
+      if (!isShiftRunning) return;
+      isPaused = true;
+      renderRankModal();
+      document.getElementById('rankModal').classList.add('active');
+    });
+    document.getElementById('closeRankBtn').addEventListener('click', () => {
+      document.getElementById('rankModal').classList.remove('active');
+      if (isShiftRunning) isPaused = false;
+    });
+
+    document.getElementById('openMissionsBtn').addEventListener('click', () => {
+      if (!isShiftRunning) return;
+      isPaused = true;
+      renderMissionsModal();
+      document.getElementById('missionsModal').classList.add('active');
+    });
+    document.getElementById('closeMissionsBtn').addEventListener('click', () => {
+      document.getElementById('missionsModal').classList.remove('active');
       if (isShiftRunning) isPaused = false;
     });
 
@@ -1187,6 +1636,7 @@
       document.getElementById('garageModal').classList.add('active');
     });
 
+    // Joystick táctil
     canvas.addEventListener('touchstart', (e) => {
       e.preventDefault();
       if (joy.active) return;
@@ -1237,14 +1687,6 @@
     window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
     window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 
-    function getLightState() {
-      const c = trafficLightTimer % 12;
-      if (c < 5) return { h: 'green', v: 'red' };
-      if (c < 6) return { h: 'yellow', v: 'red' };
-      if (c < 11) return { h: 'red', v: 'green' };
-      return { h: 'red', v: 'yellow' };
-    }
-
     let hudRefreshTimer = 0;
 
     function updateSimulation(dt) {
@@ -1292,7 +1734,7 @@
       if (bike.refuelCooldown > 0) bike.refuelCooldown -= dt;
 
       const hasFuel = bike.fuel > 0;
-      const topSpeed = hasFuel ? stats.maxSpeed : 105;
+      const topSpeed = hasFuel ? stats.maxSpeed : 110;
       bike.vx += (ix * topSpeed - bike.vx) * Math.min(1, dt * 6.5);
       bike.vy += (iy * topSpeed - bike.vy) * Math.min(1, dt * 6.5);
 
@@ -1316,28 +1758,41 @@
       bike.x += bike.vx * dt;
       bike.y += bike.vy * dt;
 
-      bike.x = Math.max(240, Math.min(WORLD_SIZE - 240, bike.x));
-      bike.y = Math.max(240, Math.min(WORLD_SIZE - 240, bike.y));
+      // Mantener dentro del perímetro exterior del 4to Anillo
+      const distCenter = Math.hypot(bike.x - CX, bike.y - CY);
+      if (distCenter > OUTER_LIMIT_R) {
+        const ang = Math.atan2(bike.y - CY, bike.x - CX);
+        bike.x = CX + Math.cos(ang) * OUTER_LIMIT_R;
+        bike.y = CY + Math.sin(ang) * OUTER_LIMIT_R;
+      }
 
+      // Colisión suave circular con manzanas y monumentos (sin esquinas trabadas)
       const bikeR = 16;
-      for (const b of CITY_BLOCKS) {
-        const cx = Math.max(b.x, Math.min(bike.x, b.x + b.w));
-        const cy = Math.max(b.y, Math.min(bike.y, b.y + b.h));
-        const dx = bike.x - cx;
-        const dy = bike.y - cy;
-        const dist = Math.hypot(dx, dy);
-        if (dist < bikeR) {
-          if (dist > 0.001) {
-            bike.x += (dx / dist) * (bikeR - dist);
-            bike.y += (dy / dist) * (bikeR - dist);
-          } else {
-            bike.y = b.y - bikeR;
-          }
-          bike.vx *= 0.6;
-          bike.vy *= 0.6;
+      for (const blk of SECTOR_BLOCKS) {
+        const dx = bike.x - blk.x;
+        const dy = bike.y - blk.y;
+        const d = Math.hypot(dx, dy);
+        if (d < blk.r + bikeR && d > 0.001) {
+          bike.x = blk.x + (dx / d) * (blk.r + bikeR);
+          bike.y = blk.y + (dy / d) * (blk.r + bikeR);
+          bike.vx *= 0.72;
+          bike.vy *= 0.72;
         }
       }
 
+      for (const lm of LANDMARKS) {
+        const dx = bike.x - lm.x;
+        const dy = bike.y - lm.y;
+        const d = Math.hypot(dx, dy);
+        if (d < lm.r + bikeR && d > 0.001) {
+          bike.x = lm.x + (dx / d) * (lm.r + bikeR);
+          bike.y = lm.y + (dy / d) * (lm.r + bikeR);
+          bike.vx *= 0.75;
+          bike.vy *= 0.75;
+        }
+      }
+
+      // Actualizar nafta e indicador de anillo/avenida
       const fuelPct = Math.round(bike.fuel);
       fuelFillEl.style.width = `${fuelPct}%`;
       fuelPctTextEl.textContent = `${fuelPct}%`;
@@ -1369,6 +1824,7 @@
         document.getElementById('garageModal').classList.add('active');
       }
 
+      // Retiro y Entrega de pedidos
       let needUiRefresh = false;
 
       for (let i = activeOrders.length - 1; i >= 0; i--) {
@@ -1376,7 +1832,7 @@
 
         if (ord.status === 'to_venue' || ord.status === 'picking_up') {
           const dRest = Math.hypot(bike.x - ord.venue.x, bike.y - ord.venue.y);
-          if (dRest <= 48 && speed < 140) {
+          if (dRest <= 50 && speed < 145) {
             ord.status = 'picking_up';
             ord.handoffProgress += dt * stats.handoffSpeed;
             needUiRefresh = true;
@@ -1394,28 +1850,18 @@
           }
         } else if (ord.status === 'to_customer' || ord.status === 'handing_over') {
           const dCust = Math.hypot(bike.x - ord.customer.x, bike.y - ord.customer.y);
-          if (dCust <= 48 && speed < 140) {
-            ord.status = 'handing_over';
-            ord.handoffProgress += dt * (stats.handoffSpeed * 1.35);
-            needUiRefresh = true;
-
-            if (ord.handoffProgress >= 1) {
-              saveData.money += ord.pay;
-              saveData.totalDeliveries++;
-              saveData.rating = Math.min(5.0, saveData.rating + 0.02);
-              shiftDeliveries++;
-              shiftEarned += ord.pay;
-              shiftTimeLeft = Math.min(140, shiftTimeLeft + stats.bonusTime);
-
-              moneyValEl.textContent = saveData.money;
-              deliveredValEl.textContent = shiftDeliveries;
-              ratingValEl.textContent = saveData.rating.toFixed(1);
-              persistSave();
-              playDeliveryCompleteSound();
-
-              spawnFloatingText(`⭐⭐⭐⭐⭐ +Bs ${ord.pay} (+${stats.bonusTime}s)`, ord.customer.x, ord.customer.y - 32, '#06d6a0');
-              activeOrders.splice(i, 1);
+          if (dCust <= 52 && speed < 150) {
+            if (ord.status !== 'handing_over') {
+              ord.status = 'handing_over';
               needUiRefresh = true;
+            }
+            if (!ord.verification) {
+              ord.handoffProgress += dt * (stats.handoffSpeed * 1.35);
+              needUiRefresh = true;
+              if (ord.handoffProgress >= 1) {
+                finalizeOrderDelivery(ord, 0);
+                needUiRefresh = true;
+              }
             }
           } else if (ord.status === 'handing_over') {
             ord.status = 'to_customer';
@@ -1426,56 +1872,92 @@
       }
 
       hudRefreshTimer += dt;
-      if (needUiRefresh || (activeOrders.length > 0 && hudRefreshTimer >= 0.35)) {
+      if (needUiRefresh || hudRefreshTimer >= 0.35) {
         hudRefreshTimer = 0;
-        renderRiderAppDock();
+        zoneIndicatorEl.textContent = getCurrentZoneLabel(bike.x, bike.y);
+        if (activeOrders.length > 0) renderRiderAppDock();
       }
 
-      const lights = getLightState();
-      trafficCars.forEach(car => {
+      // Actualizar Riders Rivales orbitando los anillos
+      rivalRiders.forEach(r => {
+        const angularVel = (r.speed / r.ringR) * r.angularDir;
+        r.angle += angularVel * dt;
+        const pos = polarToXY(r.ringR, r.angle);
+        r.x = pos.x;
+        r.y = pos.y;
+        r.heading = r.angle + (r.angularDir === 1 ? Math.PI / 2 : -Math.PI / 2);
+
+        r.workTimer -= dt;
+        if (r.workTimer <= 0) {
+          r.deliveries++;
+          r.workTimer = 15 + Math.random() * 12;
+          updateMissionHUD();
+        }
+      });
+
+      // Actualizar Tráfico Cruceño (Micros y Trufis en Anillos y Radiales)
+      trafficVehicles.forEach(veh => {
         let brake = false;
-        for (const inter of ROADS) {
-          if (car.axis === 'h' && lights.h !== 'green') {
-            const dist = (inter - car.dir * 92) - car.x;
-            if (car.dir === 1 && dist > 0 && dist < 72) brake = true;
-            if (car.dir === -1 && dist < 0 && dist > -72) brake = true;
-          }
-          if (car.axis === 'v' && lights.v !== 'green') {
-            const dist = (inter - car.dir * 92) - car.y;
-            if (car.dir === 1 && dist > 0 && dist < 72) brake = true;
-            if (car.dir === -1 && dist < 0 && dist > -72) brake = true;
+
+        if (veh.kind === 'micro') {
+          if (veh.passengerStopTimer > 0) {
+            veh.passengerStopTimer -= dt;
+            brake = true;
+          } else if (Math.random() < 0.004) {
+            veh.passengerStopTimer = 1.6;
+            brake = true;
           }
         }
-        const dBike = Math.hypot(bike.x - car.x, bike.y - car.y);
-        if (dBike < 76) brake = true;
 
-        const targetSpd = brake ? 0 : car.speed;
-        if (car.axis === 'h') {
-          car.vx += (car.dir * targetSpd - car.vx) * Math.min(1, dt * 5);
-          car.x += car.vx * dt;
-          if (car.x > WORLD_SIZE - 180) car.x = 180;
-          if (car.x < 180) car.x = WORLD_SIZE - 180;
+        if (veh.kind === 'trufi') {
+          veh.swerveTimer -= dt;
+          if (veh.swerveTimer <= 0) {
+            veh.swerveTimer = 2.6 + Math.random() * 2.2;
+            veh.targetLaneOffset = veh.targetLaneOffset > 0 ? -20 : 20;
+          }
+          veh.laneOffset += (veh.targetLaneOffset - veh.laneOffset) * Math.min(1, dt * 4.5);
+        }
+
+        const dBike = Math.hypot(bike.x - veh.x, bike.y - veh.y);
+        if (dBike < 82) brake = true;
+
+        const targetSpd = brake ? 0 : veh.baseSpeed;
+        veh.curSpeed += (targetSpd - veh.curSpeed) * Math.min(1, dt * 5);
+
+        if (veh.mode === 'ring') {
+          const rCur = veh.ringR + veh.laneOffset;
+          veh.angle += ((veh.curSpeed * veh.dir) / rCur) * dt;
+          const pos = polarToXY(rCur, veh.angle);
+          veh.x = pos.x;
+          veh.y = pos.y;
+          veh.heading = veh.angle + (veh.dir === 1 ? Math.PI / 2 : -Math.PI / 2);
         } else {
-          car.vy += (car.dir * targetSpd - car.vy) * Math.min(1, dt * 5);
-          car.y += car.vy * dt;
-          if (car.y > WORLD_SIZE - 180) car.y = 180;
-          if (car.y < 180) car.y = WORLD_SIZE - 180;
+          veh.rPos += veh.curSpeed * veh.dir * dt;
+          if (veh.rPos > 1840) veh.dir = -1;
+          if (veh.rPos < 460) veh.dir = 1;
+          const base = polarToXY(veh.rPos, veh.radAngle);
+          const perp = veh.radAngle + Math.PI / 2;
+          veh.x = base.x + Math.cos(perp) * veh.laneOffset;
+          veh.y = base.y + Math.sin(perp) * veh.laneOffset;
+          veh.heading = veh.dir === 1 ? veh.radAngle : veh.radAngle + Math.PI;
         }
 
-        if (dBike < 34 && bike.stunTimer <= 0) {
-          const ang = Math.atan2(bike.y - car.y, bike.x - car.x);
-          bike.vx = Math.cos(ang) * 250;
-          bike.vy = Math.sin(ang) * 250;
+        const hitDist = veh.kind === 'micro' ? 38 : 32;
+        if (dBike < hitDist && bike.stunTimer <= 0) {
+          const ang = Math.atan2(bike.y - veh.y, bike.x - veh.x);
+          bike.vx = Math.cos(ang) * 260;
+          bike.vy = Math.sin(ang) * 260;
           bike.stunTimer = 0.6;
           shiftTimeLeft = Math.max(1, shiftTimeLeft - 3);
           playCrashSound();
-          spawnFloatingText('💥 ¡Precaución! -3s', bike.x, bike.y - 26, '#ff4d6d');
+          updateMissionProgress(null, true);
+          spawnFloatingText(veh.kind === 'micro' ? '💥 ¡Frenó el micro! -3s' : '💥 ¡Cuidado con el trufi! -3s', bike.x, bike.y - 26, '#ff4d6d');
         }
       });
     }
 
     // =========================================================================
-    // DIBUJO DE SANTA CRUZ, LOS 52 LOCALES Y LAS ENTREGAS
+    // RENDERIZADO DEL MAPA DE SANTA CRUZ (ANILLOS, RADIALES Y RÍO PIRAÍ)
     // =========================================================================
     function drawWorld(w, h) {
       const camX = bike.x - w / 2;
@@ -1484,69 +1966,110 @@
       ctx.save();
       ctx.translate(-camX, -camY);
 
-      ctx.fillStyle = '#3a405a';
+      // Fondo exterior verde cruceño (más allá del 4to Anillo)
+      ctx.fillStyle = '#2d6a4f';
       ctx.fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
 
-      ctx.fillStyle = '#2b2d42';
-      for (const r of ROADS) {
-        ctx.fillRect(210, r - ROAD_HALF, WORLD_SIZE - 420, ROAD_HALF * 2);
-        ctx.fillRect(r - ROAD_HALF, 210, ROAD_HALF * 2, WORLD_SIZE - 420);
-      }
+      // Río Piraí al oeste del 4to Anillo (Cabañas del Río Piraí)
+      ctx.strokeStyle = '#48cae4';
+      ctx.lineWidth = 110;
+      ctx.beginPath();
+      ctx.arc(CX, CY, 2120, Math.PI * 0.68, Math.PI * 1.32);
+      ctx.stroke();
 
-      ctx.strokeStyle = '#ffd166';
-      ctx.lineWidth = 3;
-      ctx.setLineDash([18, 16]);
-      for (const r of ROADS) {
+      // Área urbana dentro del 4to Anillo (veredas base)
+      ctx.fillStyle = '#ced4da';
+      ctx.beginPath();
+      ctx.arc(CX, CY, OUTER_LIMIT_R + 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 1. Dibujar las 12 Avenidas Radiales (1er al 4to Anillo)
+      RADIALS.forEach(rad => {
+        const pStart = polarToXY(390, rad.angle);
+        const pEnd = polarToXY(1910, rad.angle);
+
+        ctx.strokeStyle = '#2b2d42';
+        ctx.lineWidth = rad.halfW * 2;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(220, r);
-        ctx.lineTo(WORLD_SIZE - 220, r);
-        ctx.moveTo(r, 220);
-        ctx.lineTo(r, WORLD_SIZE - 220);
+        ctx.moveTo(pStart.x, pStart.y);
+        ctx.lineTo(pEnd.x, pEnd.y);
         ctx.stroke();
-      }
-      ctx.setLineDash([]);
 
-      for (const b of CITY_BLOCKS) {
-        ctx.fillStyle = '#ced4da';
+        // Línea divisoria amarilla de la radial
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([16, 14]);
         ctx.beginPath();
-        ctx.roundRect(b.x - 18, b.y - 18, b.w + 36, b.h + 36, 18);
+        ctx.moveTo(pStart.x, pStart.y);
+        ctx.lineTo(pEnd.x, pEnd.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Calles del Casco Viejo conectando Plaza 24 de Septiembre con el 1er Anillo
+      CASCO_STREETS.forEach(ang => {
+        const pEnd = polarToXY(420, ang);
+        ctx.strokeStyle = '#2b2d42';
+        ctx.lineWidth = 64;
+        ctx.beginPath();
+        ctx.moveTo(CX, CY);
+        ctx.lineTo(pEnd.x, pEnd.y);
+        ctx.stroke();
+      });
+
+      // 2. Dibujar los 4 Anillos Concéntricos (1ro, 2do, 3ro y 4to Anillo)
+      RINGS.forEach(ring => {
+        ctx.strokeStyle = '#2b2d42';
+        ctx.lineWidth = ring.halfW * 2;
+        ctx.beginPath();
+        ctx.arc(CX, CY, ring.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Doble línea amarilla central en cada anillo
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([18, 16]);
+        ctx.beginPath();
+        ctx.arc(CX, CY, ring.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // 3. Manzanas / Edificios de los sectores (culling por distancia a cámara)
+      const viewR = Math.max(w, h) * 0.85;
+      for (const blk of SECTOR_BLOCKS) {
+        if (Math.hypot(blk.x - bike.x, blk.y - bike.y) > viewR + blk.r) continue;
+
+        ctx.fillStyle = blk.isPark ? '#52b788' : blk.color;
+        ctx.beginPath();
+        ctx.arc(blk.x, blk.y, blk.r, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.roundRect(b.x, b.y, b.w, b.h, 14);
-        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
-        if (b.isPark) {
-          const trees = [
-            [b.x + 90, b.y + 100], [b.x + 330, b.y + 100],
-            [b.x + 90, b.y + 320], [b.x + 330, b.y + 320],
-            [b.x + 210, b.y + 210]
-          ];
-          for (const [tx, ty] of trees) {
-            ctx.fillStyle = '#2d6a4f';
-            ctx.beginPath();
-            ctx.arc(tx, ty, 26, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#52b788';
-            ctx.beginPath();
-            ctx.arc(tx - 5, ty - 5, 18, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        } else {
-          ctx.fillStyle = 'rgba(0,0,0,0.08)';
+        if (blk.isPark) {
+          ctx.fillStyle = '#2d6a4f';
           ctx.beginPath();
-          ctx.roundRect(b.x + 24, b.y + 24, b.w - 48, b.h - 48, 10);
+          ctx.arc(blk.x - 16, blk.y - 12, 16, 0, Math.PI * 2);
+          ctx.arc(blk.x + 18, blk.y + 14, 15, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
+      // 4. Monumentos, Plaza 24 de Septiembre y Centros Comerciales
+      LANDMARKS.forEach(lm => {
+        if (Math.hypot(lm.x - bike.x, lm.y - bike.y) > viewR + lm.r) return;
+        drawLandmark(lm);
+      });
+
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 170);
 
-      // Dibujar los 52 Locales (40 Restaurantes + 6 Farmacias + 6 Supermercados)
+      // 5. Los 52 Locales (40 Restaurantes + 6 Farmacias + 6 Supermercados)
       VENUES.forEach(ven => {
-        // Optimización: dibujar solo locales cerca de la cámara
-        if (Math.abs(ven.x - bike.x) > w * 0.75 || Math.abs(ven.y - bike.y) > h * 0.75) return;
+        if (Math.hypot(ven.x - bike.x, ven.y - bike.y) > viewR) return;
 
         const activeOrd = activeOrders.find(o => o.venue.id === ven.id && (o.status === 'to_venue' || o.status === 'picking_up'));
         const isOffered = incomingOffer && incomingOffer.venue.id === ven.id;
@@ -1556,7 +2079,7 @@
           ctx.strokeStyle = activeOrd ? '#ff9f1c' : '#fa0050';
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.arc(ven.x, ven.y, 42 + (activeOrd ? pulse * 6 : 0), 0, Math.PI * 2);
+          ctx.arc(ven.x, ven.y, 40 + (activeOrd ? pulse * 6 : 0), 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
@@ -1568,18 +2091,12 @@
         ctx.strokeStyle = ven.accent;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.roundRect(-60, -19, 120, 38, 10);
+        ctx.roundRect(-58, -18, 116, 36, 10);
         ctx.fill();
         ctx.stroke();
 
-        // Encargado del local en puerta
-        ctx.fillStyle = '#ffd6ba';
-        ctx.beginPath();
-        ctx.arc(0, ven.side === 'top' ? -25 : (ven.side === 'bottom' ? 25 : 0), 6, 0, Math.PI * 2);
-        ctx.fill();
-
         ctx.fillStyle = ven.accent;
-        ctx.font = '700 9.5px Fredoka, sans-serif';
+        ctx.font = '700 9.2px Fredoka, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(`${ven.emoji} ${ven.name}`, 0, 0);
@@ -1587,9 +2104,9 @@
         ctx.restore();
       });
 
-      // Dibujar 20 Casas de Clientes
+      // 6. Las 24 Casas de Usuarios
       CUSTOMER_SPOTS.forEach(cust => {
-        if (Math.abs(cust.x - bike.x) > w * 0.75 || Math.abs(cust.y - bike.y) > h * 0.75) return;
+        if (Math.hypot(cust.x - bike.x, cust.y - bike.y) > viewR) return;
 
         const activeDrop = activeOrders.find(o => o.customer.id === cust.id && (o.status === 'to_customer' || o.status === 'handing_over'));
 
@@ -1598,7 +2115,7 @@
           ctx.strokeStyle = '#06d6a0';
           ctx.lineWidth = 3.5;
           ctx.beginPath();
-          ctx.arc(cust.x, cust.y, 44 + pulse * 7, 0, Math.PI * 2);
+          ctx.arc(cust.x, cust.y, 42 + pulse * 7, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
@@ -1609,12 +2126,12 @@
         ctx.strokeStyle = activeDrop ? '#ffffff' : '#ced4da';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(-40, -14, 80, 28, 8);
+        ctx.roundRect(-38, -13, 76, 26, 8);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = activeDrop ? '#ffffff' : '#4a1525';
-        ctx.font = '700 9.5px Fredoka, sans-serif';
+        ctx.font = '700 9.2px Fredoka, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(`${activeDrop ? '📍' : '🏠'} ${cust.user}`, 0, 0);
@@ -1624,28 +2141,114 @@
       GAS_STATIONS.forEach(gs => drawServiceCircle(gs.x, gs.y, '#ff9f1c', '⛽ SURTIDOR'));
       drawServiceCircle(GARAGE_SPOT.x, GARAGE_SPOT.y, '#3a86ff', '🔧 TALLER');
 
-      trafficCars.forEach(car => {
+      // 7. Tráfico (Micros, Trufis y Autos)
+      trafficVehicles.forEach(veh => {
+        if (Math.hypot(veh.x - bike.x, veh.y - bike.y) > viewR) return;
+
         ctx.save();
-        ctx.translate(car.x, car.y);
-        if (car.axis === 'v') ctx.rotate(Math.PI / 2);
-        ctx.fillStyle = car.color;
-        ctx.beginPath();
-        ctx.roundRect(-22, -13, 44, 26, 6);
-        ctx.fill();
-        ctx.fillStyle = '#2b2d42';
-        ctx.fillRect(4, -10, 9, 20);
-        ctx.fillRect(-15, -10, 6, 20);
+        ctx.translate(veh.x, veh.y);
+        ctx.rotate(veh.heading);
+
+        if (veh.kind === 'micro') {
+          ctx.fillStyle = 'rgba(0,0,0,0.3)';
+          ctx.beginPath();
+          ctx.roundRect(-29, -13, 58, 28, 7);
+          ctx.fill();
+
+          ctx.fillStyle = veh.color;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-30, -14, 60, 28, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-28, -4, 56, 8);
+
+          ctx.fillStyle = '#ffd166';
+          ctx.fillRect(-12, -11, 24, 9);
+          ctx.fillStyle = '#1b1d2a';
+          ctx.font = '700 7.5px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(veh.lineLabel, 0, -4.5);
+
+          if (veh.passengerStopTimer > 0 && Math.floor(performance.now() / 160) % 2 === 0) {
+            ctx.fillStyle = '#ff9f1c';
+            ctx.beginPath();
+            ctx.arc(-30, -11, 4, 0, Math.PI * 2);
+            ctx.arc(-30, 11, 4, 0, Math.PI * 2);
+            ctx.arc(30, -11, 4, 0, Math.PI * 2);
+            ctx.arc(30, 11, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (veh.kind === 'trufi') {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#ffb703';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-23, -11, 46, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffb703';
+          ctx.fillRect(-21, -3, 42, 6);
+        } else {
+          ctx.fillStyle = veh.color;
+          ctx.beginPath();
+          ctx.roundRect(-21, -12, 42, 24, 6);
+          ctx.fill();
+          ctx.fillStyle = '#2b2d42';
+          ctx.fillRect(4, -9, 8, 18);
+          ctx.fillRect(-14, -9, 6, 18);
+        }
+
         ctx.restore();
       });
 
-      const lights = getLightState();
-      [900, 1500, 2100, 2700].forEach(ix => {
-        [900, 1500, 2100, 2700].forEach(iy => {
-          drawLight(ix - 80, iy - 80, lights.h);
-          drawLight(ix + 80, iy + 80, lights.v);
-        });
+      // 8. Riders Rivales
+      rivalRiders.forEach(r => {
+        if (Math.hypot(r.x - bike.x, r.y - bike.y) > viewR) return;
+
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate(r.heading);
+
+        ctx.fillStyle = '#111';
+        ctx.fillRect(8, -3, 8, 6);
+        ctx.fillRect(-16, -3, 8, 6);
+
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.roundRect(-12, -6, 24, 12, 5);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-18, -8, 12, 16, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(1, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(27,29,42,0.75)';
+        ctx.beginPath();
+        ctx.roundRect(r.x - 28, r.y - 24, 56, 13, 6);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 8.5px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(r.name, r.x, r.y - 17.5);
       });
 
+      // Partículas
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * 0.016;
@@ -1685,7 +2288,8 @@
 
       ctx.restore();
 
-      drawMinimap(w);
+      // Radar Circular de los 4 Anillos de Santa Cruz
+      drawCircularMinimap(w);
 
       if (joy.active) {
         ctx.save();
@@ -1705,6 +2309,99 @@
       }
     }
 
+    function drawLandmark(lm) {
+      ctx.save();
+      ctx.translate(lm.x, lm.y);
+
+      if (lm.type === 'plaza24') {
+        // Plaza 24 de Septiembre en el centro
+        ctx.fillStyle = '#52b788';
+        ctx.strokeStyle = '#007f3f';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, lm.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Catedral Metropolitana (ladrillo con dos torres)
+        ctx.fillStyle = '#bc4749';
+        ctx.beginPath();
+        ctx.roundRect(-34, -58, 68, 34, 6);
+        ctx.fill();
+        ctx.fillStyle = '#9e2a2b';
+        ctx.fillRect(-30, -70, 14, 14);
+        ctx.fillRect(16, -70, 14, 14);
+
+        // Fuente central
+        ctx.fillStyle = '#48cae4';
+        ctx.beginPath();
+        ctx.arc(0, 10, 20, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (lm.type === 'cristo') {
+        ctx.fillStyle = '#dee2e6';
+        ctx.strokeStyle = '#007f3f';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, lm.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-5, -24, 10, 36);
+        ctx.fillRect(-24, -17, 48, 7);
+        ctx.beginPath();
+        ctx.arc(0, -30, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (lm.type === 'chiriguano') {
+        ctx.fillStyle = '#48cae4';
+        ctx.beginPath();
+        ctx.arc(0, 0, lm.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🏹', 0, -2);
+      } else if (lm.type === 'madre') {
+        ctx.fillStyle = '#d4a373';
+        ctx.beginPath();
+        ctx.arc(0, 0, lm.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🗿', 0, -2);
+      } else if (lm.type === 'mall') {
+        ctx.fillStyle = '#4361ee';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(-lm.r, -lm.r * 0.65, lm.r * 2, lm.r * 1.3, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🏬', 0, -4);
+      }
+
+      // Etiqueta verde y blanca
+      ctx.fillStyle = '#007f3f';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-78, lm.r * 0.65, 156, 20, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 8.8px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lm.name, 0, lm.r * 0.65 + 10);
+
+      ctx.restore();
+    }
+
     function drawServiceCircle(x, y, color, text) {
       ctx.save();
       ctx.translate(x, y);
@@ -1722,22 +2419,6 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(text, 0, 0);
-      ctx.restore();
-    }
-
-    function drawLight(x, y, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = '#111';
-      ctx.beginPath();
-      ctx.roundRect(-6, -12, 12, 24, 3);
-      ctx.fill();
-      ctx.fillStyle = state === 'red' ? '#ff1744' : '#4a151b';
-      ctx.beginPath(); ctx.arc(0, -6, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = state === 'yellow' ? '#ffd166' : '#4a3f1b';
-      ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = state === 'green' ? '#06d6a0' : '#133c32';
-      ctx.beginPath(); ctx.arc(0, 6, 3.2, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
@@ -1830,55 +2511,67 @@
       });
     }
 
-    function drawMinimap(screenW) {
-      const size = 96;
+    // Radar Circular mostrando los 4 Anillos y Radiales de Santa Cruz
+    function drawCircularMinimap(screenW) {
+      const size = 98;
       const mx = screenW - size - 10;
-      const my = 54;
-      const scale = size / WORLD_SIZE;
+      const my = 50;
+      const half = size / 2;
+      const scale = (size * 0.44) / OUTER_LIMIT_R;
 
       ctx.save();
-      ctx.translate(mx, my);
+      ctx.translate(mx + half, my + half);
 
-      ctx.fillStyle = 'rgba(27, 29, 42, 0.86)';
+      ctx.fillStyle = 'rgba(27, 29, 42, 0.88)';
       ctx.strokeStyle = '#ffd1df';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.roundRect(0, 0, size, size, 14);
+      ctx.arc(0, 0, half, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 2;
-      ROADS.forEach(r => {
-        const p = r * scale;
+      // Radiales en el radar
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      RADIALS.forEach(rad => {
+        const endR = 1900 * scale;
         ctx.beginPath();
-        ctx.moveTo(5, p); ctx.lineTo(size - 5, p);
-        ctx.moveTo(p, 5); ctx.lineTo(p, size - 5);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(rad.angle) * endR, Math.sin(rad.angle) * endR);
         ctx.stroke();
       });
 
-      // Puntos de locales por categoría
-      VENUES.forEach(v => {
-        ctx.fillStyle = v.category === 'farmacia'
-          ? 'rgba(0, 150, 199, 0.65)'
-          : (v.category === 'super' ? 'rgba(6, 214, 160, 0.65)' : 'rgba(250, 0, 80, 0.45)');
+      // Los 4 Anillos en el radar
+      ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+      ctx.lineWidth = 1.2;
+      RINGS.forEach(ring => {
         ctx.beginPath();
-        ctx.arc(v.x * scale, v.y * scale, 1.5, 0, Math.PI * 2);
+        ctx.arc(0, 0, ring.r * scale, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Riders rivales en celeste
+      rivalRiders.forEach(r => {
+        ctx.fillStyle = '#4cc9f0';
+        ctx.beginPath();
+        ctx.arc((r.x - CX) * scale, (r.y - CY) * scale, 2.2, 0, Math.PI * 2);
         ctx.fill();
       });
 
+      // Destinos activos
       activeOrders.forEach(ord => {
         const isPick = ord.status === 'to_venue' || ord.status === 'picking_up';
         const pt = isPick ? ord.venue : ord.customer;
         ctx.fillStyle = isPick ? '#ff9f1c' : '#06d6a0';
         ctx.beginPath();
-        ctx.arc(pt.x * scale, pt.y * scale, 4.5, 0, Math.PI * 2);
+        ctx.arc((pt.x - CX) * scale, (pt.y - CY) * scale, 4.2, 0, Math.PI * 2);
         ctx.fill();
       });
 
+      // Jugador
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(bike.x * scale, bike.y * scale, 4, 0, Math.PI * 2);
+      ctx.arc((bike.x - CX) * scale, (bike.y - CY) * scale, 3.8, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -1915,8 +2608,10 @@
     document.getElementById('newShiftBtn').addEventListener('click', startNewShift);
 
     moneyValEl.textContent = saveData.money;
-    ratingValEl.textContent = saveData.rating.toFixed(1);
+    updateMissionHUD();
     requestAnimationFrame(mainLoop);
   </script>
 </body>
 </html>
+
+    
